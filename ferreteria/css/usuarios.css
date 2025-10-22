@@ -1,0 +1,589 @@
+/* ====== GESTIÓN DE USUARIOS - ULTRA MODERN DESIGN ====== */
+
+/* Variables CSS */
+:root {
+    --primary-blue: #007bff;
+    --primary-blue-dark: #0056b3;
+    --primary-blue-light: #4d9fff;
+    --secondary-cyan: #00c6ff;
+    --danger-red: #dc3545;
+    --danger-red-dark: #c82333;
+    --success-green: #28a745;
+    --success-green-dark: #1e7e34;
+    --warning-yellow: #ffc107;
+    --text-primary: #1a1a1a;
+    --text-secondary: #555;
+    --text-light: #777;
+    --bg-white: #ffffff;
+    --bg-gray: #f8f9fa;
+    --bg-light: #f5f7fa;
+    --border-color: #e0e0e0;
+    --border-light: #eff2f7;
+    --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.05);
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 4px 20px rgba(0, 123, 255, 0.1);
+    --shadow-lg: 0 8px 30px rgba(0, 123, 255, 0.12);
+    --shadow-xl: 0 12px 40px rgba(0, 123, 255, 0.15);
+    --radius-xs: 6px;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-cyan) 100%);
+    min-height: 100vh;
+    padding: 40px 24px;
+    color: var(--text-primary);
+    position: relative;
+}
+
+/* Efecto de profundidad en el fondo */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(255, 255, 255, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.05) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Contenedor principal */
+body > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Título principal con efecto moderno */
+h2 {
+    text-align: center;
+    font-size: clamp(30px, 5vw, 40px);
+    margin-bottom: 40px;
+    color: var(--bg-white);
+    font-weight: 800;
+    letter-spacing: -1px;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    animation: fadeInDown 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+}
+
+h2::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, var(--bg-white), transparent);
+    margin: 16px auto 0;
+    border-radius: 2px;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Formulario de filtro ultra moderno */
+.filter-form {
+    background: var(--bg-white);
+    padding: 28px 32px;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+    margin: 0 auto 40px;
+    max-width: 900px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    border: 1px solid var(--border-light);
+    animation: slideInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.1s backwards;
+    position: relative;
+    overflow: hidden;
+}
+
+.filter-form::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary-blue), var(--secondary-cyan), var(--primary-blue));
+    background-size: 200% 100%;
+    animation: shimmer 3s linear infinite;
+}
+
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.filter-form label {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--text-primary);
+    white-space: nowrap;
+    letter-spacing: -0.2px;
+}
+
+.filter-form input[type="text"] {
+    flex: 1;
+    min-width: 220px;
+    padding: 12px 16px;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-md);
+    font-size: 15px;
+    outline: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background: var(--bg-light);
+    font-weight: 500;
+}
+
+.filter-form input[type="text"]:focus {
+    border-color: var(--primary-blue);
+    background: var(--bg-white);
+    box-shadow: 0 0 0 4px rgba(0, 123, 255, 0.08);
+    transform: translateY(-1px);
+}
+
+.filter-form button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    letter-spacing: 0.2px;
+    position: relative;
+    overflow: hidden;
+}
+
+.filter-form button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.filter-form button:active::before {
+    width: 300px;
+    height: 300px;
+}
+
+.filter-form button[type="submit"] {
+    background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-dark));
+    color: var(--bg-white);
+    box-shadow: var(--shadow-sm);
+}
+
+.filter-form button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 123, 255, 0.25);
+}
+
+.filter-form button[type="button"] {
+    background: var(--bg-gray);
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.filter-form button[type="button"]:hover {
+    background: #e2e6ea;
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-xs);
+}
+
+/* Contenedor de tabla ultra moderno */
+table {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    background: var(--bg-white);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-xl);
+    border: 1px solid var(--border-light);
+    animation: slideInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s backwards;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+/* Encabezados de tabla modernos */
+table thead {
+    position: relative;
+}
+
+table thead::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--primary-blue), var(--secondary-cyan));
+}
+
+table th {
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-blue-dark) 100%);
+    color: var(--bg-white);
+    padding: 18px 16px;
+    text-align: left;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    position: relative;
+}
+
+table th:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 25%;
+    height: 50%;
+    width: 1px;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* Filas de la tabla con hover suave */
+table tbody tr {
+    border-bottom: 1px solid var(--border-light);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+table tbody tr::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 3px;
+    background: var(--primary-blue);
+    transform: scaleY(0);
+    transition: transform 0.3s ease;
+}
+
+table tbody tr:hover {
+    background: linear-gradient(90deg, rgba(0, 123, 255, 0.03), transparent);
+}
+
+table tbody tr:hover::before {
+    transform: scaleY(1);
+}
+
+table tbody tr:last-child {
+    border-bottom: none;
+}
+
+/* Celdas optimizadas */
+table td {
+    padding: 16px;
+    font-size: 14px;
+    color: var(--text-secondary);
+    vertical-align: middle;
+    font-weight: 500;
+}
+
+/* Inputs dentro de la tabla mejorados */
+table input[type="text"],
+table input[type="email"],
+table input[type="password"],
+table select {
+    width: 100%;
+    padding: 9px 12px;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    outline: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background: var(--bg-light);
+    font-family: inherit;
+    margin: 2px 0;
+    font-weight: 500;
+}
+
+table input[type="text"]:focus,
+table input[type="email"]:focus,
+table input[type="password"]:focus,
+table select:focus {
+    border-color: var(--primary-blue);
+    background: var(--bg-white);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.08);
+    transform: translateY(-1px);
+}
+
+table select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath fill='%23007bff' d='M7 10L2 5h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    padding-right: 34px;
+}
+
+/* Botones dentro de la tabla modernos */
+table button {
+    padding: 9px 18px;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+    position: relative;
+    overflow: hidden;
+}
+
+table button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.4);
+    transform: translate(-50%, -50%);
+    transition: width 0.5s, height 0.5s;
+}
+
+table button:active::before {
+    width: 200px;
+    height: 200px;
+}
+
+table button[type="submit"]:not([style*="color:red"]) {
+    background: linear-gradient(135deg, var(--success-green), var(--success-green-dark));
+    color: var(--bg-white);
+    box-shadow: var(--shadow-xs);
+}
+
+table button[type="submit"]:not([style*="color:red"]):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(40, 167, 69, 0.3);
+}
+
+/* Botón eliminar mejorado */
+table button[style*="color:red"] {
+    background: linear-gradient(135deg, var(--danger-red), var(--danger-red-dark));
+    color: var(--bg-white) !important;
+    box-shadow: var(--shadow-xs);
+}
+
+table button[style*="color:red"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(220, 53, 69, 0.3);
+}
+
+/* Link de volver moderno */
+a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    background: var(--bg-white);
+    color: var(--primary-blue);
+    text-decoration: none;
+    border-radius: var(--radius-lg);
+    font-weight: 700;
+    font-size: 15px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: var(--shadow-md);
+    margin: 40px auto 0;
+    max-width: fit-content;
+    display: flex;
+    border: 1px solid var(--border-light);
+    animation: slideInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.3s backwards;
+    position: relative;
+    overflow: hidden;
+}
+
+a::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0, 123, 255, 0.1), transparent);
+    transition: left 0.5s ease;
+}
+
+a:hover::before {
+    left: 100%;
+}
+
+a:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+    color: var(--primary-blue-dark);
+}
+
+/* Responsive design optimizado */
+@media (max-width: 1200px) {
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    table th,
+    table td {
+        min-width: 130px;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 24px 16px;
+    }
+
+    h2 {
+        font-size: 28px;
+        margin-bottom: 32px;
+    }
+
+    .filter-form {
+        padding: 20px 24px;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-form input[type="text"] {
+        min-width: 100%;
+    }
+
+    .filter-form button {
+        width: 100%;
+    }
+
+    table {
+        font-size: 13px;
+    }
+
+    table th,
+    table td {
+        padding: 12px 10px;
+        min-width: 110px;
+    }
+
+    table input,
+    table select {
+        font-size: 13px;
+        padding: 8px 10px;
+    }
+
+    table button {
+        padding: 7px 14px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    h2 {
+        font-size: 24px;
+    }
+
+    .filter-form {
+        padding: 18px 20px;
+    }
+
+    table th,
+    table td {
+        padding: 10px 8px;
+        font-size: 12px;
+    }
+}
+
+/* Scrollbar ultra moderna */
+table::-webkit-scrollbar {
+    height: 10px;
+}
+
+table::-webkit-scrollbar-track {
+    background: var(--bg-light);
+    border-radius: 5px;
+}
+
+table::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-light));
+    border-radius: 5px;
+}
+
+table::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, var(--primary-blue-dark), var(--primary-blue));
+}
+
+/* Mejora de accesibilidad */
+input:focus-visible,
+select:focus-visible,
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid rgba(0, 123, 255, 0.5);
+    outline-offset: 2px;
+}
+
+/* Animación de entrada para las filas optimizada */
+@keyframes fadeInRow {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+table tbody tr {
+    animation: fadeInRow 0.4s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+table tbody tr:nth-child(1) { animation-delay: 0.05s; }
+table tbody tr:nth-child(2) { animation-delay: 0.1s; }
+table tbody tr:nth-child(3) { animation-delay: 0.15s; }
+table tbody tr:nth-child(4) { animation-delay: 0.2s; }
+table tbody tr:nth-child(5) { animation-delay: 0.25s; }
+table tbody tr:nth-child(6) { animation-delay: 0.3s; }
+table tbody tr:nth-child(7) { animation-delay: 0.35s; }

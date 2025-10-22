@@ -1,0 +1,90 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #e3f2fd;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    background: white;
+    margin: 30px auto;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+}
+
+.title {
+    text-align: center;
+    color: #0277bd;
+    margin-bottom: 20px;
+}
+
+.actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+th {
+    background-color: #01579b;
+    color: white;
+    padding: 10px;
+}
+
+td {
+    padding: 8px;
+    border: 1px solid #ccc;
+}
+
+.estado.ok {
+    background-color: #43a047;
+    color: white;
+    padding: 4px 6px;
+    border-radius: 4px;
+}
+
+.estado.alerta {
+    background-color: #fdd835;
+    color: black;
+    padding: 4px 6px;
+    border-radius: 4px;
+}
+
+.btn {
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    color: white;
+    font-weight: bold;
+}
+
+.btn-green { background-color: #43a047; }
+.btn-gray { background-color: #757575; }
+.btn-red { background-color: #e53935; }
+.btn-blue { background-color: #0288d1; }
+
+.btn:hover { opacity: 0.9; }
+
+.form-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 15px;
+}
+
+input {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}

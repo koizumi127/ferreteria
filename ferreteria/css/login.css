@@ -1,0 +1,420 @@
+/* ====== LOGIN - MODERN DESIGN CON ICONOGRAFÍA FERRETERÍA ====== */
+
+/* Variables CSS */
+:root {
+    --primary-blue: #007bff;
+    --primary-blue-dark: #0056b3;
+    --secondary-cyan: #00c6ff;
+    --success-green: #28a745;
+    --success-green-dark: #1e7e34;
+    --text-primary: #1a1a1a;
+    --text-secondary: #555;
+    --text-light: #666;
+    --bg-white: #ffffff;
+    --border-color: #e0e0e0;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 8px 32px rgba(0, 123, 255, 0.15);
+    --shadow-lg: 0 16px 48px rgba(0, 123, 255, 0.2);
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 20px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', sans-serif;
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-cyan) 100%);
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Patrón de iconos de ferretería en el fondo */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        /* Martillos */
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M45 30h10v40h-10z'/%3E%3Ccircle cx='50' cy='25' r='8'/%3E%3C/g%3E%3C/svg%3E"),
+        /* Tornillos */
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='40' cy='25' r='6'/%3E%3Crect x='37' y='30' width='6' height='30'/%3E%3C/g%3E%3C/svg%3E"),
+        /* Llaves inglesas */
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Crect x='55' y='30' width='10' height='50' rx='5'/%3E%3Ccircle cx='60' cy='28' r='8'/%3E%3C/g%3E%3C/svg%3E");
+    background-position: 
+        0 0,
+        50px 50px,
+        100px 25px;
+    background-size: 
+        100px 100px,
+        80px 80px,
+        120px 120px;
+    pointer-events: none;
+    z-index: 0;
+    animation: toolsFloat 40s linear infinite;
+}
+
+@keyframes toolsFloat {
+    from { background-position: 0 0, 50px 50px, 100px 25px; }
+    to { background-position: 100px 100px, 150px 150px, 200px 125px; }
+}
+
+/* Efectos decorativos adicionales */
+body::after {
+    content: '';
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, transparent 70%);
+    bottom: -100px;
+    left: -100px;
+    border-radius: 50%;
+    animation: float 15s ease-in-out infinite reverse;
+    z-index: 0;
+}
+
+@keyframes float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(30px, 30px) scale(1.1); }
+}
+
+/* Contenedor del formulario */
+.form-container {
+    width: 100%;
+    max-width: 440px;
+    padding: 24px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Caja del formulario con glassmorphism */
+.form-box {
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(20px);
+    padding: 44px 36px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    position: relative;
+    animation: slideInScale 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Icono decorativo de ferretería en la parte superior */
+.form-box::before {
+    content: '🔨';
+    position: absolute;
+    top: -45px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 48px;
+    background: var(--bg-white);
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-md);
+    border: 4px solid var(--primary-blue);
+    animation: bounceIcon 2s ease-in-out infinite;
+    z-index: 10;
+}
+
+@keyframes bounceIcon {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-10px); }
+}
+
+/* Borde decorativo superior */
+.form-box::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-blue), var(--secondary-cyan));
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+/* Animación de entrada */
+@keyframes slideInScale {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Título con gradiente */
+.form-box h2 {
+    margin-top: 35px;
+    margin-bottom: 28px;
+    background: linear-gradient(135deg, var(--primary-blue), var(--secondary-cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-size: clamp(24px, 5vw, 30px);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+}
+
+/* Labels modernos con iconos */
+.form-box label {
+    display: block;
+    text-align: left;
+    margin-top: 20px;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text-secondary);
+    letter-spacing: 0.2px;
+    margin-bottom: 8px;
+    position: relative;
+    padding-left: 24px;
+}
+
+/* Iconos para cada campo */
+.form-box label:nth-of-type(1)::before {
+    content: '👤';
+    position: absolute;
+    left: 0;
+    font-size: 16px;
+}
+
+.form-box label:nth-of-type(2)::before {
+    content: '🔒';
+    position: absolute;
+    left: 0;
+    font-size: 16px;
+}
+
+/* Inputs con diseño moderno */
+.form-box input {
+    width: 100%;
+    padding: 14px 16px;
+    margin-top: 0;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    outline: none;
+    font-size: 15px;
+    font-family: inherit;
+    color: var(--text-primary);
+    background: var(--bg-white);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.form-box input::placeholder {
+    color: #aaa;
+}
+
+.form-box input:focus {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 4px rgba(0, 123, 255, 0.1);
+    transform: translateY(-1px);
+}
+
+/* Botón principal con efectos */
+.form-box button {
+    position: relative;
+    width: 100%;
+    padding: 14px 20px;
+    margin-top: 24px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-dark));
+    color: var(--bg-white);
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+/* Efecto de brillo en hover */
+.form-box button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+.form-box button:hover::before {
+    left: 100%;
+}
+
+.form-box button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 123, 255, 0.3);
+}
+
+.form-box button:active {
+    transform: translateY(0);
+}
+
+/* Texto separador */
+.form-box p {
+    margin-top: 24px;
+    font-size: 14px;
+    color: var(--text-light);
+    font-weight: 400;
+}
+
+/* Botón secundario (registro) */
+.form-box a button {
+    background: linear-gradient(135deg, var(--success-green), var(--success-green-dark));
+    margin-top: 12px;
+}
+
+.form-box a button:hover {
+    box-shadow: 0 6px 20px rgba(40, 167, 69, 0.3);
+}
+
+/* Responsive mejorado */
+@media (max-width: 768px) {
+    .form-container {
+        max-width: 90%;
+        padding: 16px;
+    }
+
+    .form-box {
+        padding: 36px 28px;
+    }
+
+    .form-box h2 {
+        font-size: 26px;
+        margin-bottom: 24px;
+        margin-top: 30px;
+    }
+
+    .form-box input {
+        padding: 12px 14px;
+    }
+
+    .form-box button {
+        padding: 13px 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .form-box {
+        padding: 32px 24px;
+    }
+
+    .form-box::before {
+        font-size: 40px;
+        width: 70px;
+        height: 70px;
+        top: -35px;
+        border: 3px solid var(--primary-blue);
+    }
+
+    .form-box h2 {
+        font-size: 24px;
+        margin-top: 25px;
+    }
+
+    .form-box label {
+        font-size: 13px;
+        padding-left: 22px;
+    }
+
+    .form-box label::before {
+        font-size: 14px;
+    }
+}
+
+/* Animación de los campos */
+.form-box label:nth-of-type(1),
+.form-box input:nth-of-type(1) {
+    animation: fadeInUp 0.5s ease backwards 0.2s;
+}
+
+.form-box label:nth-of-type(2),
+.form-box input:nth-of-type(2) {
+    animation: fadeInUp 0.5s ease backwards 0.3s;
+}
+
+.form-box button:nth-of-type(1) {
+    animation: fadeInUp 0.5s ease backwards 0.4s;
+}
+
+.form-box p {
+    animation: fadeInUp 0.5s ease backwards 0.5s;
+}
+
+.form-box a button {
+    animation: fadeInUp 0.5s ease backwards 0.6s;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Estado de carga opcional */
+.form-box button:disabled {
+    background: linear-gradient(135deg, #ccc, #999);
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Mejora de accesibilidad */
+.form-box input:focus-visible {
+    outline: 2px solid var(--primary-blue);
+    outline-offset: 2px;
+}
+
+.form-box button:focus-visible {
+    outline: 2px solid var(--bg-white);
+    outline-offset: 2px;
+}
+
+/* Mensaje de error (si lo agregas) */
+.error-message {
+    background: linear-gradient(135deg, #fff5f5, #ffe0e0);
+    color: #dc3545;
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    border-left: 4px solid #dc3545;
+    font-weight: 600;
+    margin-bottom: 16px;
+    font-size: 14px;
+    text-align: left;
+    box-shadow: 0 2px 8px rgba(220, 53, 69, 0.15);
+    animation: shakeError 0.5s ease;
+}
+
+@keyframes shakeError {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+}
